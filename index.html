@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Movie Dialogue Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="light-rays"></div>
+<div class="parallax-layer" id="parallaxLayer"></div>
+<div class="film-grain"></div>
+<div class="bg-animation"></div>
+<div class="filmstrip-top">
+  <div class="filmstrip-holes" id="holes"></div>
+</div>
+
+<div class="header">
+  <div class="logo-block">
+    <div class="logo-eyebrow">Powered by 🧠DialogueHackers💀</div>
+    <div class="logo-title">Movie <em>Dialogue</em> Studio</div>
+  </div>
+  <div class="clapboard">🎬</div>
+</div>
+
+<div class="main">
+
+  <!-- Quick Inspiration -->
+  <div class="section-label">Quick Scene Starters</div>
+  <div class="inspiration-strip" id="inspoStrip"></div>
+
+  <div class="two-col">
+    <!-- Left: Characters -->
+    <div class="panel">
+      <div class="section-label">Characters</div>
+      <div style="margin-bottom:.85rem;">
+        <label>Character A</label>
+        <input type="text" id="charA" placeholder="e.g. A world-weary detective"/>
+      </div>
+      <div class="char-vs">vs.</div>
+      <div style="margin-top:.85rem;">
+        <label>Character B</label>
+        <input type="text" id="charB" placeholder="e.g. A cunning informant"/>
+      </div>
+    </div>
+
+    <!-- Right: Scene Setup -->
+    <div class="panel">
+      <div class="section-label">Scene Setup</div>
+      <div style="margin-bottom:.85rem;">
+        <label>Setting / Location</label>
+        <input type="text" id="setting" placeholder="e.g. A rain-soaked rooftop at midnight"/>
+      </div>
+      <div>
+        <label>Scene Objective</label>
+        <textarea id="objective" rows="3" placeholder="e.g. The detective confronts the informant about a stolen file..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Genre -->
+  <div class="section-label">Genre</div>
+  <div class="genre-pills" id="genrePills"></div>
+
+  <!-- Tone -->
+  <div class="section-label">Tone</div>
+  <div class="tone-grid" id="toneGrid"></div>
+
+  <!-- Options Row -->
+  <div class="two-col">
+    <div class="panel">
+      <div class="section-label">Dialogue Length</div>
+      <select id="length">
+        <option value="short">Short (4–6 lines)</option>
+        <option value="medium" selected>Medium (8–12 lines)</option>
+        <option value="long">Long (15–20 lines)</option>
+      </select>
+    </div>
+    <div class="panel">
+      <div class="section-label">Language Style</div>
+      <select id="style">
+        <option value="cinematic">Cinematic & Elevated</option>
+        <option value="naturalistic">Naturalistic & Raw</option>
+        <option value="sharp">Sharp & Witty</option>
+        <option value="poetic">Poetic & Lyrical</option>
+        <option value="minimalist">Minimalist & Spare</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Generate Button -->
+  <button class="btn-generate" id="generateBtn" onclick="generateDialogue()">
+    <span>🎬</span> Generate Scene Dialogue
+  </button>
+
+  <hr class="film-rule"/>
+
+  <!-- Output -->
+  <div class="section-label" style="display:flex;align-items:center;justify-content:space-between;">
+    <span>Generated Scene</span>
+    <div class="scene-counter" id="sceneCounter"></div>
+  </div>
+  <div class="output-area" id="outputArea">
+    <div class="output-placeholder">
+      <div class="ph-icon">🎭</div>
+      <p>Your scene dialogue will appear here</p>
+    </div>
+  </div>
+
+  <div id="metaBar" style="display:none;" class="meta-bar">
+    <div id="metaTags" style="display:flex;gap:.5rem;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:.5rem;">
+      <button class="btn-copy" id="copyBtn" onclick="copyDialogue()">Copy Scene</button>
+      <button class="btn-copy btn-regen" onclick="generateDialogue()">↺ Regenerate</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

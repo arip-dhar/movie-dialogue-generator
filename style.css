@@ -1,0 +1,600 @@
+/* =========================================
+   AI Movie Dialogue Studio — style.css
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --film-black:   #0a0a0f;
+  --film-dark:    #13131a;
+  --film-mid:     #1e1e2a;
+  --film-card:    #252535;
+  --film-border:  #333348;
+  --gold:         #c9a84c;
+  --gold-light:   #e8c97a;
+  --gold-dim:     #7a6230;
+  --cream:        #f0ead6;
+  --cream-muted:  #b8b09a;
+  --accent-red:   #c94c4c;
+  --text-primary: #f0ead6;
+  --text-secondary: #8a8470;
+  --success:      #4caf7d;
+}
+
+/* ---- Base ---- */
+body {
+  background: var(--film-black);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+a { color: var(--gold); }
+
+/* ---- Film Strip ---- */
+.filmstrip-top {
+  width: 100%;
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--film-dark) 0, var(--film-dark) 18px,
+    transparent 18px, transparent 30px
+  );
+  border-bottom: 2px solid var(--film-border);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.filmstrip-holes {
+  display: flex;
+  gap: 12px;
+  padding: 0 6px;
+  position: absolute;
+}
+
+.hole {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--film-black);
+  border: 1.5px solid var(--gold-dim);
+}
+
+/* ---- Header ---- */
+.header {
+  padding: 2rem 2.5rem 1.5rem;
+  border-bottom: 1px solid var(--film-border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(201,168,76,0.05) 0%, transparent 100%);
+}
+
+.logo-eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.logo-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 38px);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.logo-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.clapboard { font-size: 2.2rem; opacity: 0.7; }
+
+/* ---- Main ---- */
+.main {
+  padding: 1.5rem 2.5rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---- Labels ---- */
+.section-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+/* ---- Panel ---- */
+.panel {
+  background: var(--film-card);
+  border: 1px solid var(--film-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.api-panel {
+  background: rgba(201, 168, 76, 0.05);
+  border-color: var(--gold-dim);
+}
+
+/* ---- Grid ---- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 680px) {
+  .two-col { grid-template-columns: 1fr; }
+  .main { padding: 1rem 1.25rem 3rem; }
+  .header { padding: 1.5rem 1.25rem 1rem; }
+}
+
+/* ---- Form Elements ---- */
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.5px;
+}
+
+input[type=text],
+input[type=password],
+select,
+textarea {
+  width: 100%;
+  background: var(--film-mid);
+  border: 1px solid var(--film-border);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type=text]:focus,
+input[type=password]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+}
+
+select option { background: var(--film-mid); }
+textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+/* ---- Character VS ---- */
+.char-vs {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--gold-dim);
+  padding-bottom: 0.45rem;
+  font-style: italic;
+}
+
+/* ---- Save Key Button ---- */
+.btn-save-key {
+  padding: 0.6rem 1.2rem;
+  background: var(--gold-dim);
+  color: var(--cream);
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.btn-save-key:hover { background: var(--gold); color: var(--film-black); }
+
+/* ---- Generate Button ---- */
+.btn-generate {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: var(--gold);
+  color: var(--film-black);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-generate:hover { background: var(--gold-light); }
+.btn-generate:active { transform: scale(0.99); }
+.btn-generate:disabled { background: var(--gold-dim); cursor: not-allowed; color: var(--cream-muted); }
+
+/* ---- Genre Pills ---- */
+.genre-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.pill {
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid var(--film-border);
+  background: var(--film-mid);
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+.pill.active {
+  background: rgba(201,168,76,0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.pill:hover { border-color: var(--gold-dim); color: var(--cream-muted); }
+
+/* ---- Tone Grid ---- */
+.tone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tone-card {
+  border: 1px solid var(--film-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  background: var(--film-mid);
+  text-align: center;
+  transition: all 0.15s;
+}
+.tone-card:hover { border-color: var(--gold-dim); }
+.tone-card .t-icon { font-size: 18px; margin-bottom: 3px; }
+.tone-card .t-label { font-size: 11px; color: var(--text-secondary); }
+.tone-card.active { border-color: var(--gold); background: rgba(201,168,76,0.12); }
+.tone-card.active .t-label { color: var(--gold); }
+
+/* ---- Output Area ---- */
+.output-area {
+  background: var(--film-dark);
+  border: 1px solid var(--film-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  min-height: 180px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.output-area::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+}
+
+.output-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+}
+.output-placeholder .ph-icon { font-size: 2.5rem; opacity: 0.4; }
+.output-placeholder p { font-size: 13px; font-style: italic; }
+
+/* ---- Streaming Text ---- */
+.streaming-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--cream);
+  white-space: pre-wrap;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: var(--gold);
+  animation: blink 0.7s steps(1) infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ---- Loading ---- */
+.loading-reel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 150px;
+}
+
+.reel-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--film-border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.reel-spinner.small { width: 18px; height: 18px; border-width: 2px; display: inline-block; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-style: italic;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+/* ---- Meta Bar ---- */
+.meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--film-border);
+  margin-top: 0.5rem;
+}
+
+.meta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 11px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  background: rgba(201,168,76,0.1);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.25);
+}
+
+.btn-copy {
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid var(--film-border);
+  background: transparent;
+  color: var(--cream-muted);
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.btn-copy:hover { border-color: var(--gold); color: var(--gold); }
+.btn-copy.copied { color: var(--success); border-color: var(--success); }
+.btn-regen { border-color: var(--gold-dim); color: var(--gold); }
+
+/* ---- Inspiration Strip ---- */
+.inspiration-strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+  scrollbar-width: none;
+}
+.inspiration-strip::-webkit-scrollbar { display: none; }
+
+.inspo-chip {
+  flex-shrink: 0;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid var(--film-border);
+  background: var(--film-mid);
+  color: var(--cream-muted);
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.inspo-chip:hover { border-color: var(--gold-dim); color: var(--cream); }
+
+/* ---- Misc ---- */
+.error-msg {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(201,76,76,0.1);
+  border: 1px solid rgba(201,76,76,0.3);
+  color: #e88;
+  font-size: 13px;
+  margin-bottom: 1rem;
+}
+
+.scene-counter { display: flex; align-items: center; gap: 0.5rem; }
+.history-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-dim); }
+.history-dot.active { background: var(--gold); }
+
+hr.film-rule {
+  border: none;
+  border-top: 1px solid var(--film-border);
+  margin: 1.25rem 0;
+}
+
+/* ==== Background Animation Layer ==== */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 30%, rgba(201,168,76,0.08), transparent 40%),
+              radial-gradient(circle at 80% 70%, rgba(201,168,76,0.06), transparent 40%),
+              var(--film-black);
+}
+
+/* Floating particles */
+.bg-animation::before,
+.bg-animation::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-image: radial-gradient(rgba(201,168,76,0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: moveParticles 60s linear infinite;
+  opacity: 0.3;
+}
+
+.bg-animation::after {
+  animation-duration: 90s;
+  opacity: 0.15;
+}
+
+/* Motion */
+@keyframes moveParticles {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-200px, -200px);
+  }
+}
+.bg-animation span {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.15);
+  filter: blur(40px);
+  animation: floatOrb 20s infinite ease-in-out;
+}
+
+@keyframes floatOrb {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-80px); }
+}
+/* ==== Film Grain Effect ==== */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  z-index: -1;
+  opacity: 0.03;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  animation: grainMove 8s steps(10) infinite;
+}
+
+@keyframes grainMove {
+  0% { transform: translate(0,0); }
+  10% { transform: translate(-5%,-10%); }
+  20% { transform: translate(-15%,5%); }
+  30% { transform: translate(7%,-25%); }
+  40% { transform: translate(-5%,25%); }
+  50% { transform: translate(-15%,10%); }
+  60% { transform: translate(15%,0%); }
+  70% { transform: translate(0%,15%); }
+  80% { transform: translate(3%,35%); }
+  90% { transform: translate(-10%,10%); }
+  100% { transform: translate(0,0); }
+}
+/* ==== Parallax Layer ==== */
+.parallax-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120%;
+  height: 120%;
+  z-index: -4;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(201,168,76,0.08), transparent 60%);
+  transition: transform 0.1s linear;
+
+  /* merged */
+  filter: blur(40px);
+  opacity: 0.6;
+}
+/* ==== Cinematic Light Rays ==== */
+.light-rays {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: -2;
+  pointer-events: none;
+
+  background: radial-gradient(circle at 30% 30%, rgba(255,220,120,0.15), transparent 40%),
+              radial-gradient(circle at 70% 70%, rgba(255,200,100,0.1), transparent 50%);
+
+  mix-blend-mode: screen;
+  opacity: 0.25;
+}
+
+@keyframes raysRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+/* 🔥 PERFORMANCE BOOST (ADD HERE) */
+.bg-animation,
+.light-rays,
+.film-grain,
+.parallax-layer {
+  will-change: transform;
+}
+@media (max-width: 768px) {
+  .film-grain,
+  .light-rays {
+    display: none;
+  }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.35; }
+}
+
+.light-rays {
+  animation: raysRotate 60s linear infinite, glowPulse 6s ease-in-out infinite;
+}
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--x) var(--y),
+    rgba(255,220,120,0.15),
+    transparent 40%);
+  z-index: -1;
+}
+
+#keyStatus.ok   { color: var(--success); }
+#keyStatus.err  { color: #e88; }
